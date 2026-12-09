@@ -1,0 +1,26 @@
+[
+  {
+    "id": "TC-0001",
+    "reason": "详情页字段完整",
+    "steps": [
+      {
+        "type": "eval",
+        "label": "读取页面文本",
+        "code": "document.body.innerText",
+        "assert": "last.includes('来源模块') && last.includes('关闭')"
+      }
+    ]
+  },
+  {
+    "id": "TC-0002",
+    "reason": "计数减少1",
+    "steps": [
+      {
+        "type": "eval",
+        "label": "读取待处理计数",
+        "code": "document.body.innerText.match(/待处理（(\\d+)）/)?.[1]",
+        "assert": "Number(last) > 0"
+      }
+    ]
+  }
+]

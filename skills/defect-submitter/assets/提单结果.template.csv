@@ -1,0 +1,4 @@
+﻿缺陷编号,提交状态,TAPD单号,TAPD链接,duplicate_of,失败原文,处理时间
+BUG-001,已提交,12345678,https://www.tapd.cn/123/bugtrace/bugs/view/12345678,,,
+BUG-002,manual_required,,,,接口不可达：get_bug_count 返回 connect timeout,2026-11-24 10:01
+BUG-003,重复未新建,,https://www.tapd.cn/123/bugtrace/bugs/view/12345670,"BUG-003->12345670",,2026-11-24 10:02

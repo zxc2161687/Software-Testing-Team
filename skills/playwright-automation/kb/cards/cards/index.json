@@ -1,0 +1,1023 @@
+[
+  {
+    "card_id": "KB-RULE-001",
+    "card_type": "rule",
+    "title": "报告须标注覆盖口径且禁止基于中途快照汇编",
+    "module": "报告汇编",
+    "tags": [
+      "报告",
+      "口径",
+      "汇编",
+      "协作"
+    ],
+    "status": "active",
+    "owner": "齐贯通",
+    "valid_until": "2027-12-31",
+    "version": "v1.0",
+    "updated_at": "2026-12-03",
+    "source": "R-002",
+    "rule": "条件：汇编任何测试报告时 → 动作：头部强制标注覆盖口径（演示／全量基线／补齐批次），多成员执行须等全部最终回传后才汇编，数据修订留痕（修订说明+时间+原因）",
+    "check_point": "执行前与报告生成前",
+    "violation": "判据：发现基于中途result.json或快照出报告、未标注口径、修订无留痕，即阻断发布并告警",
+    "scene_modules": [
+      "全模块"
+    ]
+  },
+  {
+    "card_id": "KB-RULE-002",
+    "card_type": "rule",
+    "title": "造数强制前缀【示例前缀】且保留不删除",
+    "module": "测试数据与造数",
+    "tags": [
+      "造数",
+      "命名",
+      "数据管理",
+      "规范"
+    ],
+    "status": "active",
+    "owner": "席清源",
+    "valid_until": "2027-12-31",
+    "version": "v1.0",
+    "updated_at": "2026-12-03",
+    "source": "R-022",
+    "rule": "条件：创建任何测试造数对象时 → 动作：名称强制加前缀【示例前缀】，写操作前校验对象名含前缀，造数完成后保留不删除并登记台账",
+    "check_point": "造数提交前与写操作前",
+    "violation": "判据：对象名无前缀或擅自删除造数，即判违规并在报告标黄要求补登台账",
+    "scene_modules": [
+      "全模块"
+    ]
+  },
+  {
+    "card_id": "KB-RULE-003",
+    "card_type": "rule",
+    "title": "浏览器资源占用锁与成员失能双确认",
+    "module": "团队协作",
+    "tags": [
+      "协作",
+      "浏览器",
+      "资源锁",
+      "流程"
+    ],
+    "status": "active",
+    "owner": "齐贯通",
+    "valid_until": "2027-12-31",
+    "version": "v1.0",
+    "updated_at": "2026-12-03",
+    "source": "R-017",
+    "rule": "条件：多成员并行操作浏览器或判定成员失能时 → 动作：同一browser_id同时刻只允许一个控制方（占用锁），失能判定须两次确认+时间间隔且先检查后台产物是否仍在增长",
+    "check_point": "任务分派时与失能判定前",
+    "violation": "判据：检测到多方争抢同一浏览器或基于中途快照判失能，即阻断相关结论",
+    "scene_modules": [
+      "全模块"
+    ]
+  },
+  {
+    "card_id": "KB-RULE-004",
+    "card_type": "rule",
+    "title": "专家包MCP凭据声明前须验证并备份",
+    "module": "专家包配置",
+    "tags": [
+      "专家包",
+      "配置",
+      "凭据",
+      "规范"
+    ],
+    "status": "active",
+    "owner": "游致周",
+    "valid_until": "2027-12-31",
+    "version": "v1.0",
+    "updated_at": "2026-12-03",
+    "source": "R-027",
+    "rule": "条件：在专家包plugin.json声明MCP服务或tokenSchema、修改敏感配置时 → 动作：先确认服务真实可用（占位URL不得声明），变更前备份.bak，修改后重新注册专家包",
+    "check_point": "专家包发布前",
+    "violation": "判据：发现占位URL声明或未备份未重注册，即阻断发布",
+    "scene_modules": [
+      "全模块"
+    ]
+  },
+  {
+    "card_id": "KB-RULE-005",
+    "card_type": "rule",
+    "title": "加载外部技能包前比对版本默认不覆盖",
+    "module": "工具与配置",
+    "tags": [
+      "技能包",
+      "版本",
+      "加载",
+      "规范"
+    ],
+    "status": "active",
+    "owner": "游致周",
+    "valid_until": "2027-12-31",
+    "version": "v1.0",
+    "updated_at": "2026-12-03",
+    "source": "R-028",
+    "rule": "条件：加载外部／桌面技能包到已安装环境时 → 动作：先做文件差异比对，发现安装版更新则提示用户并默认非破坏性加载（只读核心文档，不覆盖安装文件），版本变更记入CHANGELOG",
+    "check_point": "加载外部包前",
+    "violation": "判据：未比对直接覆盖导致版本降级，即阻断并回滚",
+    "scene_modules": [
+      "全模块"
+    ]
+  },
+  {
+    "card_id": "KB-SCN-001",
+    "card_type": "scenario",
+    "title": "状态流转测试须一对象一流转并确认初始状态",
+    "module": "状态流转",
+    "tags": [
+      "状态流转",
+      "造数",
+      "前置",
+      "终态"
+    ],
+    "status": "active",
+    "owner": "席清源",
+    "valid_until": "2027-06-30",
+    "version": "v1.0",
+    "updated_at": "2026-12-03",
+    "source": "R-019",
+    "trigger": "条件：执行任何状态流转类用例（启动执行／暂停／恢复／淘汰／终止）之前",
+    "key_path": "动作：为每条流转链路单独造数 → 造数前确认目标初始状态 → 执行流转 → 登记对象台账",
+    "pitfall": "复用已流转对象（如已终止项目、已淘汰供应商）会无入口可操作，导致无法验证",
+    "boundary": "判据：对象须处于该流转所需初始状态且非终态；终态对象标不可复用，否则用例判「待前置」不纳入执行统计",
+    "scene_modules": [
+      "供应商",
+      "全模块",
+      "项目中心"
+    ]
+  },
+  {
+    "card_id": "KB-SCN-002",
+    "card_type": "scenario",
+    "title": "业务前置数据缺失用例的识别与处置",
+    "module": "状态流转",
+    "tags": [
+      "前置数据",
+      "业务边界",
+      "询价",
+      "判定"
+    ],
+    "status": "active",
+    "owner": "席清源",
+    "valid_until": "2027-06-30",
+    "version": "v1.0",
+    "updated_at": "2026-12-03",
+    "source": "R-020",
+    "trigger": "条件：询价／比价／库存审核等用例执行前发现Tab为0条或入口控件不存在时",
+    "key_path": "动作：先区分「产品功能边界」与「测试脚本问题」 → 探查前置数据可用性 → 无数据标记「待前置」 → 列入待确认清单Q推动业务明确",
+    "pitfall": "把业务前置缺失误判为测试失败或选择器问题，或伪造通过",
+    "boundary": "判据：产品功能边界（如需供应商端回价、审批中心入口）不算测试失败，须如实标注「无法执行」及原因",
+    "scene_modules": [
+      "供应商",
+      "库存单据",
+      "询价单"
+    ]
+  },
+  {
+    "card_id": "KB-SCN-003",
+    "card_type": "scenario",
+    "title": "自定义人员选择器DOM不暴露时的坐标操作范式",
+    "module": "项目中心",
+    "tags": [
+      "定位",
+      "自定义组件",
+      "坐标点击",
+      "回读"
+    ],
+    "status": "active",
+    "owner": "框架组",
+    "valid_until": "2027-06-30",
+    "version": "v1.0",
+    "updated_at": "2026-12-03",
+    "source": "R-012",
+    "trigger": "条件：处理自定义弹窗（如项目负责人选择器）且DOM快照不暴露node_id、DOM定位失效时",
+    "key_path": "动作：优先用dom_cua_get_visible_dom拿node_id + dom_cua_click/type精确定位 → 仅人员选择器退回坐标点击 → 点击后读回字段值校验",
+    "pitfall": "直接按坐标点数字输入框会填错字段（面积填到展区）",
+    "boundary": "判据：坐标点击后字段值须与预期一致，不一致即判失败；常规字段禁止用坐标",
+    "scene_modules": [
+      "全模块",
+      "项目中心"
+    ]
+  },
+  {
+    "card_id": "KB-PRO-001",
+    "card_type": "problem",
+    "title": "Element Plus控件定位系列坑",
+    "module": "自动化选择器",
+    "tags": [
+      "控件定位",
+      "ElementPlus",
+      "选择器",
+      "高频"
+    ],
+    "status": "active",
+    "owner": "框架组",
+    "valid_until": "2027-03-31",
+    "version": "v1.0",
+    "updated_at": "2026-12-03",
+    "source": "R-005",
+    "symptom": "条件／现象：下拉无placeholder文案为「全部XX」、表格行按钮多实例、浮层选项、抽屉容器、text=拼接CSS、.visible()语法等导致定位失败",
+    "reproduce": "供应链／破坏性／状态流转用例中按常规CSS或placeholder定位控件",
+    "root_cause": "Element Plus组件DOM结构与常规预期不一致，且不同页面文案有差异",
+    "diagnose": "动作：按控件定位速查表匹配正确写法 → 用dom_cua_get_visible_dom核对 → 逐页探测文案差异",
+    "fix": "判据／修复：封装selectByLabel/rowButton/visibleFirst helper，用例只写语义不写裸selector；回归全通过即闭环",
+    "mechanized": "yes",
+    "scene_modules": [
+      "全模块"
+    ]
+  },
+  {
+    "card_id": "KB-PRO-002",
+    "card_type": "problem",
+    "title": "el-cascader三级级联选错级别",
+    "module": "自动化选择器",
+    "tags": [
+      "级联选择器",
+      "el-cascader",
+      "浮层",
+      "定位"
+    ],
+    "status": "active",
+    "owner": "框架组",
+    "valid_until": "2027-03-31",
+    "version": "v1.0",
+    "updated_at": "2026-12-03",
+    "source": "R-006",
+    "symptom": "条件／现象：用.el-cascader-node:visible选到错误级别（选广东省却拿到北京市），面板在body浮层不在dialog内",
+    "reproduce": "生成采购订单弹窗选交付地点省市三级",
+    "root_cause": "全局选择器命中多个级别节点，级联面板渲染在body而非弹窗内",
+    "diagnose": "动作：改用全局.el-cascader-panel，按.el-cascader-menu的nth(0/1/2)逐级点击并等待菜单展开 → 核对input值",
+    "fix": "判据／修复：封装cascaderSelect(panelIdx,values[]) helper，实测PR-20261125-001下单成功即闭环",
+    "mechanized": "yes",
+    "scene_modules": [
+      "全模块",
+      "采购申请"
+    ]
+  },
+  {
+    "card_id": "KB-PRO-003",
+    "card_type": "problem",
+    "title": "隐藏file input加:visible致上传失败",
+    "module": "自动化选择器",
+    "tags": [
+      "文件上传",
+      "file-input",
+      "隐藏元素",
+      "边界"
+    ],
+    "status": "active",
+    "owner": "框架组",
+    "valid_until": "2027-03-31",
+    "version": "v1.0",
+    "updated_at": "2026-12-03",
+    "source": "R-007",
+    "symptom": "条件／现象：input[type=file]:visible找不到元素，用例阻塞",
+    "reproduce": "破坏性测试附件上传（营业执照／资质／合同）",
+    "root_cause": "上传input为隐藏元素，:visible过滤将其排除",
+    "diagnose": "动作：去掉:visible → 直接用setInputFiles → 素材先复制到工作区用绝对路径",
+    "fix": "判据／修复：5条上传边界用例全执行即闭环；写入控件速查表「文件上传」条目",
+    "mechanized": "yes",
+    "scene_modules": [
+      "附件上传"
+    ]
+  },
+  {
+    "card_id": "KB-PRO-004",
+    "card_type": "problem",
+    "title": "确认弹窗按钮文案与容器类型不统一",
+    "module": "自动化选择器",
+    "tags": [
+      "弹窗",
+      "写操作",
+      "确认按钮",
+      "探查"
+    ],
+    "status": "active",
+    "owner": "框架组",
+    "valid_until": "2027-03-31",
+    "version": "v1.0",
+    "updated_at": "2026-12-03",
+    "source": "R-008",
+    "symptom": "条件／现象：确认按钮有「确定／确认／确认生成／提交」多种，容器有message-box/dialog/drawer，按「确定」找按钮失败、操作静默不生效",
+    "reproduce": "供应商暂停／淘汰、生成采购订单、项目终止等写操作",
+    "root_cause": "各页面弹窗文案与容器类型不统一，未空跑探查就写步骤",
+    "diagnose": "动作：写操作前先空跑探查弹窗结构（容器／按钮文案／必填项） → confirm步骤用候选文案数组依次尝试",
+    "fix": "判据／修复：写操作用例必须带「操作后重新打开页面验证」步骤，禁止仅凭当前页面文本判成功",
+    "mechanized": "yes",
+    "scene_modules": [
+      "供应商",
+      "全模块",
+      "采购申请",
+      "项目中心"
+    ]
+  },
+  {
+    "card_id": "KB-PRO-005",
+    "card_type": "problem",
+    "title": "有头模式storageState与无头不通用",
+    "module": "测试环境与登录",
+    "tags": [
+      "登录",
+      "storageState",
+      "有头无头",
+      "会话"
+    ],
+    "status": "active",
+    "owner": "游致周",
+    "valid_until": "2027-03-31",
+    "version": "v1.0",
+    "updated_at": "2026-12-03",
+    "source": "R-015",
+    "symptom": "条件／现象：有头context加载auth-demo_user.json被跳登录页，无头模式却正常",
+    "reproduce": "有头模式复核生成采购订单",
+    "root_cause": "storageState不保证跨浏览器模式通用，有头context会话失效",
+    "diagnose": "动作：先探测是否登录页 → 是则显式账号密码登录 → 成功后回写storageState",
+    "fix": "判据／修复：有头／无头统一走稳健登录流程，不假设跨模式通用，登录函数封装复用",
+    "mechanized": "yes",
+    "scene_modules": [
+      "全模块",
+      "采购申请"
+    ]
+  },
+  {
+    "card_id": "KB-PRO-006",
+    "card_type": "problem",
+    "title": "验证码识别方案选型弯路",
+    "module": "测试环境与登录",
+    "tags": [
+      "验证码",
+      "登录",
+      "识别方案",
+      "成本"
+    ],
+    "status": "active",
+    "owner": "游致周",
+    "valid_until": "2027-03-31",
+    "version": "v1.0",
+    "updated_at": "2026-12-03",
+    "source": "R-016",
+    "symptom": "条件／现象：tesseract.js对蓝色扭曲算术验证码识别全空／乱码，纯OCR不可行",
+    "reproduce": "早期全自动headless登录尝试",
+    "root_cause": "扭曲算术验证码超出OCR能力，且反复识别成本高",
+    "diagnose": "动作：新场景先做小样本识别率测试 → 优先持久化认证(cookie) → 需识别时走视觉模型(PIL放大6倍+对比度2倍) → --no-vision控成本",
+    "fix": "判据／修复：四级策略auth→OCR→视觉→人工兜底，实测零人工登录成功；当前系统已取消验证码，以账号密码直达为主",
+    "mechanized": "no",
+    "scene_modules": [
+      "全模块"
+    ]
+  },
+  {
+    "card_id": "KB-PRO-007",
+    "card_type": "problem",
+    "title": "等待不足导致数据全0假象",
+    "module": "结果判定与证据",
+    "tags": [
+      "等待",
+      "渲染",
+      "假象",
+      "排查"
+    ],
+    "status": "active",
+    "owner": "严证果",
+    "valid_until": "2027-03-31",
+    "version": "v1.0",
+    "updated_at": "2026-12-03",
+    "source": "R-018",
+    "symptom": "条件／现象：domcontentloaded+1.8s即读取，数据未渲染全为0",
+    "reproduce": "P0补测初期headless执行读列表／统计",
+    "root_cause": "固定短等待早于前端数据渲染完成",
+    "diagnose": "动作：结果全0／全空时先怀疑等待不足 → 关键数据读取前显式等待元素／文本出现",
+    "fix": "判据／修复：改为domcontentloaded+2.5s+显式等待，数据非空且稳定即闭环",
+    "mechanized": "no",
+    "scene_modules": [
+      "全模块"
+    ]
+  },
+  {
+    "card_id": "KB-PRO-008",
+    "card_type": "problem",
+    "title": "刷新后立即读状态得旧页面假象",
+    "module": "结果判定与证据",
+    "tags": [
+      "写操作",
+      "状态验证",
+      "假象",
+      "双重证据"
+    ],
+    "status": "active",
+    "owner": "严证果",
+    "valid_until": "2027-03-31",
+    "version": "v1.0",
+    "updated_at": "2026-12-03",
+    "source": "R-023",
+    "symptom": "条件／现象：点「确认生成」后立刻刷新读状态仍显示「已通过」被判阻塞，实际已成功写入「已下单」",
+    "reproduce": "生成采购订单操作复核",
+    "root_cause": "页面缓存／未重新加载导致读到旧状态",
+    "diagnose": "动作：重新goto页面验证 → 加双重证据（状态变化+关联对象变化如订单数+1） → 弹窗点击后等待并监听网络完成",
+    "fix": "判据／修复：写操作验证必须重新goto，禁止用当前页面文本；状态+关联对象双变即闭环",
+    "mechanized": "yes",
+    "scene_modules": [
+      "全模块",
+      "采购申请"
+    ]
+  },
+  {
+    "card_id": "KB-PRO-009",
+    "card_type": "problem",
+    "title": "视频纯只读用例看着没操作引发质疑",
+    "module": "结果判定与证据",
+    "tags": [
+      "只读用例",
+      "证据",
+      "录屏",
+      "判定"
+    ],
+    "status": "active",
+    "owner": "严证果",
+    "valid_until": "2027-03-31",
+    "version": "v1.0",
+    "updated_at": "2026-12-03",
+    "source": "R-025",
+    "symptom": "条件／现象：只读用例（下拉展开→文本读取）视频动作幅度小，用户看不出操作质疑判定依据",
+    "reproduce": "TC-FLOW-038核查",
+    "root_cause": "只读无页面跳转，视频缺乏可视化操作证据",
+    "diagnose": "动作：补逐步骤操作明细 → 关键步骤插eval结果浮层／高亮 → 报告标注「纯读取类，无页面跳转」 → events摘要直接展示",
+    "fix": "判据／修复：报告与视频可自证判定依据即闭环，减少对看视频依赖",
+    "mechanized": "no",
+    "scene_modules": [
+      "全模块"
+    ]
+  },
+  {
+    "card_id": "KB-PRO-010",
+    "card_type": "problem",
+    "title": "双层inventory路由误判为bug",
+    "module": "工具与配置",
+    "tags": [
+      "路由",
+      "误判",
+      "实测",
+      "需求文档"
+    ],
+    "status": "active",
+    "owner": "席清源",
+    "valid_until": "2027-03-31",
+    "version": "v1.0",
+    "updated_at": "2026-12-03",
+    "source": "R-029",
+    "symptom": "条件／现象：库存流水URL /supply/inventory/inventory/stock-ledger双写inventory被误判为用例写错",
+    "reproduce": "TC-FLOW-038核查时看到双写路径",
+    "root_cause": "凭「看起来重复」主观判断，未实测",
+    "diagnose": "动作：实测对比单／双路径 → 确认单路径404、双路径正确 → 记录到需求文档",
+    "fix": "判据／修复：判定路由错误前必须实测对比，撤销「URL错误」判断；真实路由录入SYSTEM_KNOWLEDGE即闭环",
+    "mechanized": "no",
+    "scene_modules": [
+      "库存单据"
+    ]
+  },
+  {
+    "card_id": "KB-PRO-011",
+    "card_type": "problem",
+    "title": "Hook拦截英文提示误归因",
+    "module": "团队协作",
+    "tags": [
+      "Hook",
+      "系统提示",
+      "误归因",
+      "认知"
+    ],
+    "status": "active",
+    "owner": "齐贯通",
+    "valid_until": "2027-03-31",
+    "version": "v1.0",
+    "updated_at": "2026-12-03",
+    "source": "R-030",
+    "symptom": "条件／现象：用户遇到「UserPromptSubmit operation blocked by hook」英文提示",
+    "reproduce": "早期会话",
+    "root_cause": "该提示是WorkBuddy客户端hook拦截的系统底层文本，非专家团输出",
+    "diagnose": "动作：区分「系统提示」与「agent输出」 → 说明agent无法改写内置文案 → 提示用户检查hooks配置",
+    "fix": "判据／修复：明确归因无需修复，避免误判为agent问题即闭环",
+    "mechanized": "no",
+    "scene_modules": [
+      "全模块",
+      "项目中心"
+    ]
+  },
+  {
+    "card_id": "KB-AST-001",
+    "card_type": "asset",
+    "title": "Element Plus控件定位速查表",
+    "module": "自动化选择器",
+    "tags": [
+      "速查表",
+      "控件定位",
+      "ElementPlus",
+      "可复用"
+    ],
+    "status": "active",
+    "owner": "框架组",
+    "valid_until": "2027-06-30",
+    "version": "v1.0",
+    "updated_at": "2026-12-03",
+    "source": "R-005",
+    "asset_type": "控件定位速查表",
+    "location": "skills/playwright-automation/kb/cards/cards/控件定位速查表.md",
+    "usage": "条件：编写／修正涉及Element Plus控件的用例 → 动作：查表选取正确写法（下拉.el-select:has-text、浮层.el-select-dropdown__item、抽屉.el-drawer、text=单独用、去.visible()） → 判据：按表写法用例定位通过",
+    "dependency": "无",
+    "last_verified": "2026-12-03",
+    "scene_modules": [
+      "全模块"
+    ]
+  },
+  {
+    "card_id": "KB-AST-002",
+    "card_type": "asset",
+    "title": "造数表单必填字段清单与自检脚本",
+    "module": "测试数据与造数",
+    "tags": [
+      "检查清单",
+      "造数",
+      "必填项",
+      "自检"
+    ],
+    "status": "active",
+    "owner": "席清源",
+    "valid_until": "2027-06-30",
+    "version": "v1.0",
+    "updated_at": "2026-12-03",
+    "source": "R-021",
+    "asset_type": "检查清单+自检脚本",
+    "location": "skills/playwright-automation/kb/cards/cards/造数必填字段清单.md",
+    "usage": "条件：填写任一造数／写操作表单 → 动作：用eval提取必填标记(*/is-required)生成清单逐项填写，提交前自检，失败时采集.el-form-item__error文本 → 判据：无缺失项且POST请求发出",
+    "dependency": "依赖目标表单页面可访问",
+    "last_verified": "2026-12-03",
+    "scene_modules": [
+      "全模块"
+    ]
+  },
+  {
+    "card_id": "KB-AST-003",
+    "card_type": "asset",
+    "title": "造数对象台账",
+    "module": "测试数据与造数",
+    "tags": [
+      "台账",
+      "造数",
+      "追溯",
+      "可复用"
+    ],
+    "status": "active",
+    "owner": "席清源",
+    "valid_until": "2027-06-30",
+    "version": "v1.0",
+    "updated_at": "2026-12-03",
+    "source": "R-022",
+    "asset_type": "造数对象台账",
+    "location": "skills/playwright-automation/kb/cards/cards/造数对象台账.md",
+    "usage": "条件：创建或复用造数对象时 → 动作：登记名称／ID／当前状态／用途（如XM2026000019、供应商907751/B-1202、PR-20261125-001、RFQ-2026-0051），终态标不可复用 → 判据：台账随报告归档且写操作前对象名含前缀",
+    "dependency": "无",
+    "last_verified": "2026-12-03",
+    "scene_modules": [
+      "供应商",
+      "全模块"
+    ]
+  },
+  {
+    "card_id": "KB-RULE-006",
+    "card_type": "rule",
+    "title": "知识卡片枚举值用英文、展示层用中文别名",
+    "module": "知识库维护",
+    "scene_modules": [
+      "全模块"
+    ],
+    "tags": [
+      "命名",
+      "知识库",
+      "中英对照",
+      "团队维护"
+    ],
+    "status": "active",
+    "owner": "齐贯通",
+    "valid_until": "2027-12-31",
+    "version": "v1.0",
+    "updated_at": "2026-12-03",
+    "source": "团队使用维护复盘 2026-12-03",
+    "rule": "条件：定义卡片类型/字段名等机器可读枚举时 → 动作：card_type 等枚举值固定用英文（rule/scenario/problem/asset），展示层用 TYPE_LABEL 映射转中文（规则型/场景型/问题型/资产型），卡片 ID 保持 KB-XXX-000 编号不动",
+    "check_point": "建卡时与召回器输出时",
+    "violation": "判据：把 card_type 改成中文导致召回判断失效，或输出仍是纯英文让团队看不懂，即判违规；机器英文+展示中文同时满足才算合格"
+  },
+  {
+    "card_id": "KB-RULE-007",
+    "card_type": "rule",
+    "title": "8类边界与限制基线须全量提取不得窄化为文本长度",
+    "module": "测试点分析",
+    "tags": [
+      "边界",
+      "基线",
+      "覆盖",
+      "设计"
+    ],
+    "status": "active",
+    "owner": "席清源",
+    "valid_until": "2027-12-31",
+    "version": "v1.0",
+    "updated_at": "2026-12-03",
+    "source": "复盘1.1 覆盖率4.5%缺失1941条",
+    "rule": "条件：从需求文档提取边界与限制时 → 动作：按评分阈值/文本长度/分页展示/导入导出/数值精度/数量上限/文件限制/有效期8类全量提取，从基线行展开用例而非从功能点自由发挥 → 判据：before_execution门禁以全部适用基线为分母，覆盖率100%方可执行",
+    "check_point": "测试点产出后、用例设计前、执行前",
+    "violation": "判据：仅按单一类别（如文本长度）提取、覆盖率低于100%、用grep窄化检索或局部补丁代替全量基线，即阻断进入执行"
+  },
+  {
+    "card_id": "KB-RULE-008",
+    "card_type": "rule",
+    "title": "断言须类型化并绑定DOM来源禁止页面可达即判通过",
+    "module": "结果判定与证据",
+    "tags": [
+      "断言",
+      "五类",
+      "DOM",
+      "假阳性"
+    ],
+    "status": "active",
+    "owner": "齐贯通",
+    "valid_until": "2027-12-31",
+    "version": "v1.0",
+    "updated_at": "2026-12-03",
+    "source": "复盘2.2 弱断言假阳性",
+    "rule": "条件：设计或执行任一条用例时 → 动作：每条预期归入具体值/状态/计数/提示文案/尺寸数值五类之一并绑定DOM来源选择器，计数比对元素数、状态读label旁值、尺寸读offsetWidth、提示文案精确包含 → 判据：full模式断言全部通过才判passed，页面可达或接口200不算通过",
+    "check_point": "用例设计自检、执行判定",
+    "violation": "判据：预期无断言类型、断言无DOM来源、仅凭页面文本命中即判PASS，即阻断并要求补断言"
+  },
+  {
+    "card_id": "KB-RULE-009",
+    "card_type": "rule",
+    "title": "一次登录同会话逐条执行禁止每条用例重复登录",
+    "module": "测试环境与登录",
+    "tags": [
+      "登录",
+      "会话",
+      "验证码",
+      "批量执行"
+    ],
+    "status": "active",
+    "owner": "框架组",
+    "valid_until": "2027-12-31",
+    "version": "v1.0",
+    "updated_at": "2026-12-03",
+    "source": "复盘2.4 8次登录8次验证码",
+    "rule": "条件：批量执行用例或BUG清单时 → 动作：一次登录建立会话后同会话逐条执行，验证码只识别一次，全会话复用登录态 → 判据：login_count必须为1，出现第二条登录即判执行错误",
+    "check_point": "执行器启动、批次结束核验",
+    "violation": "判据：login_count大于1、重复触发验证码、每轮chromium.launch新实例，即阻断并判执行违规"
+  },
+  {
+    "card_id": "KB-RULE-010",
+    "card_type": "rule",
+    "title": "关键元素优先testid定位裸CSS与坐标为最后兜底",
+    "module": "自动化选择器",
+    "tags": [
+      "testid",
+      "定位",
+      "选择器",
+      "稳定性"
+    ],
+    "status": "active",
+    "owner": "框架组",
+    "valid_until": "2027-12-31",
+    "version": "v1.0",
+    "updated_at": "2026-12-03",
+    "source": "用户要求1 关键元素加testid",
+    "rule": "条件：编写或修正用例定位时 → 动作：优先用testid属性定位，其次语义定位（label/role/text），再次CSS选择器，坐标仅用于DOM不暴露的自定义控件 → 判据：定位必须与locator_anchor四级锚点一致，跨页面文案变化不影响命中",
+    "check_point": "用例设计、定位失败归因",
+    "violation": "判据：常规字段用坐标、裸CSS依赖文案、未登记testid即写定位，即判违规并要求补锚点"
+  },
+  {
+    "card_id": "KB-RULE-011",
+    "card_type": "rule",
+    "title": "显式等待替代固定sleep关键数据读取前须确认渲染完成",
+    "module": "结果判定与证据",
+    "tags": [
+      "等待",
+      "显式等待",
+      "渲染",
+      "假象"
+    ],
+    "status": "active",
+    "owner": "框架组",
+    "valid_until": "2027-12-31",
+    "version": "v1.0",
+    "updated_at": "2026-12-03",
+    "source": "KB-PRO-007升级 用户要求1显式等待",
+    "rule": "条件：读取列表/统计/状态等前端渲染数据前 → 动作：用waitForElementReady/waitForVueReady等待元素可见可用且数据非空，禁止仅靠固定sleep → 判据：数据稳定非空且二次读取一致，全0或全空须先怀疑等待不足而非直接判失败",
+    "check_point": "数据读取前、结果全0归因时",
+    "violation": "判据：使用硬编码sleep作为唯一等待、数据全0未做等待复核即判FAIL，即阻断并重新验证"
+  },
+  {
+    "card_id": "KB-RULE-012",
+    "card_type": "rule",
+    "title": "用例地址账号一律进配置禁止写死在用例内",
+    "module": "工具与配置",
+    "tags": [
+      "配置",
+      "地址",
+      "账号",
+      "硬编码"
+    ],
+    "status": "active",
+    "owner": "框架组",
+    "valid_until": "2027-12-31",
+    "version": "v1.0",
+    "updated_at": "2026-12-03",
+    "source": "用户要求1 地址账号进配置；模板KB-IMP-001",
+    "rule": "条件：编写任何用例或执行脚本时 → 动作：BASE_URL/项目ID/登录账号/测试账号一律从config/env读取，用例只引用配置键名 → 判据：扫描用例与脚本无明文地址与账号，配置变更不需改用例",
+    "check_point": "用例评审、执行前扫描",
+    "violation": "判据：用例内出现明文IP/域名/账号/密码，即阻断执行并标红要求改配置引用"
+  },
+  {
+    "card_id": "KB-RULE-013",
+    "card_type": "rule",
+    "title": "设计产物到执行器的字段契约须完整传递",
+    "module": "团队协作",
+    "tags": [
+      "契约",
+      "字段传递",
+      "门禁",
+      "双层结构"
+    ],
+    "status": "active",
+    "owner": "齐贯通",
+    "valid_until": "2027-12-31",
+    "version": "v1.0",
+    "updated_at": "2026-12-03",
+    "source": "复盘3.5 设计出来执行端看不见",
+    "rule": "条件：用例CSV转换为scenario交执行器时 → 动作：校验15列定位字段、执行指令列、五类断言、humanText与steps是否完整传递，无执行指令须标smoke模式 → 判据：contract_check逐条校验errors为0方可执行，full模式不允许推断断言",
+    "check_point": "before_execution契约门禁",
+    "violation": "判据：字段缺失、锚点三处传递状态不一致、smoke伪装full，即阻塞执行退回用例设计"
+  },
+  {
+    "card_id": "KB-SCN-004",
+    "card_type": "scenario",
+    "title": "PRD同一字段多处口径冲突时不得任选其一",
+    "module": "测试点分析",
+    "tags": [
+      "口径冲突",
+      "PRD",
+      "待确认",
+      "基线"
+    ],
+    "status": "active",
+    "owner": "席清源",
+    "valid_until": "2027-06-30",
+    "version": "v1.0",
+    "updated_at": "2026-12-03",
+    "source": "复盘1.4 L1777/L1779与L1686/L1778冲突",
+    "trigger": "条件：同一字段在需求文档多处定义上限或规则不一致时",
+    "key_path": "动作：基线提取时标记needs_clarification → 用例按PRD现状写并在备注注明冲突 → 列入待确认清单推动产品澄清 → 澄清后更新基线并同步用例",
+    "pitfall": "任选其一写进用例、直接当缺陷提单、隐瞒冲突按自己理解断言",
+    "boundary": "判据：冲突单独列章节与真实缺陷分开呈现，未澄清前不得作为FAIL依据"
+  },
+  {
+    "card_id": "KB-SCN-005",
+    "card_type": "scenario",
+    "title": "前置数据准备与业务操作分离接口fixture仅用于准备层",
+    "module": "测试数据与造数",
+    "tags": [
+      "造数",
+      "fixture",
+      "接口",
+      "前置"
+    ],
+    "status": "active",
+    "owner": "框架组",
+    "valid_until": "2027-06-30",
+    "version": "v1.1",
+    "updated_at": "2026-12-03",
+    "source": "用户要求1接口/fixture造数 + 包内纯UI红线 + V2.3.1分场景修订",
+    "trigger": "条件：执行用例前需要构造前置数据；按用例类型分场景——①验证「UI新增数据是否成功」必须走UI新增；②查询类用例（验证搜索后列表有某数据）而环境无此数据时允许接口/fixture造数",
+    "key_path": "动作：新增验证类 → UI 真实点击完成新增 → 断言 UI 可见变化；查询验证类 → setup 层调接口/fixture 造目标数据 → UI 搜索 → 断言列表结果；两类都登记造数台账并加前缀",
+    "pitfall": "用接口完成被测的新增动作伪造通过；把接口200当执行成功；前置数据与业务操作混写；查询类数据缺失时直接判失败而不造数",
+    "boundary": "判据：接口/fixture 仅出现在 setup 层；用例步骤内禁止 POST/PUT/DELETE 替代被测业务；断言必须有 UI 可见变化；查询类造数后须能在 UI 搜到目标数据，违反即判伪造"
+  },
+  {
+    "card_id": "KB-SCN-006",
+    "card_type": "scenario",
+    "title": "权限与多角色用例须显式标注所需角色",
+    "module": "团队协作",
+    "tags": [
+      "权限",
+      "角色",
+      "多账号",
+      "MANUAL"
+    ],
+    "status": "active",
+    "owner": "齐贯通",
+    "valid_until": "2027-06-30",
+    "version": "v1.0",
+    "updated_at": "2026-12-03",
+    "source": "复盘6.3 权限分类未明确",
+    "trigger": "条件：用例涉及多角色可见性、数据范围隔离或越权验证时",
+    "key_path": "动作：前置条件写明账号角色三要素 → needAccount字段标注所需角色 → 当前账号不匹配则判MANUAL并跳过 → 权限类用例纳入最小用例集",
+    "pitfall": "用错账号仍强行执行、把权限场景当普通功能用例、无角色标注导致结果不可信",
+    "boundary": "判据：账号不匹配记录expected/actual并标MANUAL，不得伪造执行；每个涉及角色的功能点至少1条权限用例"
+  },
+  {
+    "card_id": "KB-PRO-012",
+    "card_type": "problem",
+    "title": "顶部标签计数被误当作下拉选项数导致误报",
+    "module": "结果判定与证据",
+    "tags": [
+      "证据",
+      "误报",
+      "下拉",
+      "计数"
+    ],
+    "status": "active",
+    "owner": "席清源",
+    "valid_until": "2027-06-30",
+    "version": "v1.0",
+    "updated_at": "2026-12-03",
+    "source": "复盘2.1 TC-PM-0230有头复核",
+    "symptom": "条件：验证下拉枚举项数时 → 现象：截图下拉未展开却读到5项，实际来自页面顶部标签计数而非下拉选项",
+    "reproduce": "导航到错误页面展开同名「状态」控件 → 读取页面内5个数字 → 当作下拉选项数判定",
+    "root_cause": "找错页面且未确认下拉展开态，把不同来源的计数混为一谈",
+    "diagnose": "动作：核对真实路由与Tab路径 → 确认下拉aria-expanded为true且选项渲染 → 用locator读取.el-select-dropdown__item数量 → 与标签计数分开",
+    "fix": "判据：断言必须绑定DOM来源选择器，展开态截图留证，计数类断言比对实际选项元素数；目标用例FAIL理由修正为「状态下拉混入来源标记手工」",
+    "mechanized": "yes",
+    "scene_modules": [
+      "项目中心",
+      "全模块"
+    ]
+  },
+  {
+    "card_id": "KB-PRO-013",
+    "card_type": "problem",
+    "title": "校验脚本列索引硬编码导致误报前置三要素缺失",
+    "module": "结果判定与证据",
+    "tags": [
+      "统计",
+      "列索引",
+      "误报",
+      "自检"
+    ],
+    "status": "active",
+    "owner": "框架组",
+    "valid_until": "2027-06-30",
+    "version": "v1.0",
+    "updated_at": "2026-12-03",
+    "source": "复盘2.3 812条误报",
+    "symptom": "条件：自检CSV用例时 → 现象：误报「前置三要素0/812、模糊预期3」，改用正确索引后全部通过",
+    "reproduce": "按固定列号读取字段（优先级第4列、前置第5列、预期第8列）而实际表头顺序不同",
+    "root_cause": "列索引硬编码而非按表头名称定位",
+    "diagnose": "动作：读取表头行建立字段名到索引的映射 → 按名称取列 → 抽样打印前3行核对 → 与预期列数比对",
+    "fix": "判据：所有统计数字由脚本按表头名称提取，禁止手工填写与硬编码列号；自检报告第七节逐字粘贴stdout与退出码",
+    "mechanized": "yes",
+    "scene_modules": [
+      "全模块"
+    ]
+  },
+  {
+    "card_id": "KB-AST-004",
+    "card_type": "asset",
+    "title": "登录fixture与会话复用模板",
+    "module": "测试环境与登录",
+    "tags": [
+      "登录",
+      "fixture",
+      "会话",
+      "可复用"
+    ],
+    "status": "active",
+    "owner": "框架组",
+    "valid_until": "2027-06-30",
+    "version": "v1.0",
+    "updated_at": "2026-12-03",
+    "asset_type": "登录fixture脚本模板",
+    "location": "skills/playwright-automation/kb/cards/cards/登录fixture模板.md",
+    "usage": "条件：批量执行需要登录时 → 动作：调用fixture一次登录建立context → 全批次复用同一会话 → 结束统一释放 → 判据：login_count=1且批次内无二次登录",
+    "dependency": "config/env（账号地址）",
+    "last_verified": "2026-12-03"
+  },
+  {
+    "card_id": "KB-AST-005",
+    "card_type": "asset",
+    "title": "8类边界与限制基线清单模板",
+    "module": "测试点分析",
+    "tags": [
+      "边界",
+      "基线",
+      "模板",
+      "覆盖率"
+    ],
+    "status": "active",
+    "owner": "席清源",
+    "valid_until": "2027-06-30",
+    "version": "v1.0",
+    "updated_at": "2026-12-03",
+    "asset_type": "基线提取模板",
+    "location": "skills/playwright-automation/kb/cards/cards/8类边界基线清单模板.md",
+    "usage": "条件：设计用例前提取边界时 → 动作：按8类逐行登记基线编号/类别/字段/PRD上限/来源行号/适用判定 → 判据：适用基线100%有对应用例，不适用须注明原因",
+    "dependency": "需求文档全文",
+    "last_verified": "2026-12-03"
+  },
+  {
+    "card_id": "KB-PRO-014",
+    "card_type": "problem",
+    "title": "后端接口地址被误当作前端访问地址",
+    "module": "测试环境与登录",
+    "tags": [
+      "环境",
+      "地址",
+      "前后端",
+      "排查"
+    ],
+    "status": "active",
+    "owner": "游致周",
+    "valid_until": "2027-03-31",
+    "version": "v1.0",
+    "updated_at": "2026-12-03",
+    "source": "自动化链路复盘-12",
+    "symptom": "条件：用户给出 /prod-api/ 结尾的地址 → 现象：浏览器打开只返回「请通过前端地址访问」文本，无法登录",
+    "reproduce": "直接 goto http://host:port/prod-api/ 并尝试定位登录框",
+    "root_cause": "接口地址与前端地址混淆；同端口根路径常是单页应用前端，/prod-api/ 是后端前缀",
+    "diagnose": "动作：访问根路径看是否返回 HTML 文档；扫描端口找前端；确认接口前缀与前端路由分离",
+    "fix": "判据：前端地址写入 SYSTEM_KNOWLEDGE base_url，脚本只从配置读取；接口前缀单独记为 api 基址；两者不混用即闭环",
+    "mechanized": "yes",
+    "scene_modules": [
+      "全模块"
+    ]
+  },
+  {
+    "card_id": "KB-RULE-014",
+    "card_type": "rule",
+    "title": "完成度自检未通过禁止生成报告",
+    "module": "结果判定与证据",
+    "tags": [
+      "报告",
+      "门禁",
+      "统计口径",
+      "规范"
+    ],
+    "status": "active",
+    "owner": "严证果",
+    "valid_until": "2027-12-31",
+    "version": "v1.0",
+    "updated_at": "2026-12-03",
+    "source": "自动化链路复盘-18",
+    "rule": "条件：任一执行结果要汇总成报告时 → 动作：先校验记录数等于计划数、状态合法、编号一致、哈希链完整；通过率与执行率分开计算 → 判据：自检未通过即拒绝出报告，强制生成必须带水印",
+    "check_point": "报告生成前",
+    "violation": "判据：出现「只记录部分用例却显示 100% 通过」或跳过自检直接出报告，即阻断并标 incomplete",
+    "scene_modules": [
+      "全模块"
+    ]
+  },
+  {
+    "card_id": "KB-RULE-015",
+    "card_type": "rule",
+    "title": "自动生成的执行场景只是基线须标注置信度",
+    "module": "用例设计",
+    "tags": [
+      "可执行性",
+      "置信度",
+      "生成",
+      "规范"
+    ],
+    "status": "active",
+    "owner": "席清源",
+    "valid_until": "2027-12-31",
+    "version": "v1.0",
+    "updated_at": "2026-12-03",
+    "source": "自动化链路复盘-11",
+    "rule": "条件：由用例表自动派生可执行的场景 JSON 时 → 动作：逐步骤标注定位置信度（可直接执行/需核对/需补定位/需人工环境），并输出待补清单 → 判据：低置信度步骤经真实页面 snapshot 核对替换后方可执行",
+    "check_point": "场景生成后、执行前",
+    "violation": "判据：把自动生成的场景当作 100% 可直接运行，或未标注置信度与待补清单，即阻断执行",
+    "scene_modules": [
+      "全模块"
+    ]
+  },
+  {
+    "card_id": "KB-PRO-015",
+    "card_type": "problem",
+    "title": "视觉模型高阶规划接口陷入死循环",
+    "module": "结果判定与证据",
+    "tags": [
+      "视觉复核",
+      "模型",
+      "规划",
+      "成本"
+    ],
+    "status": "active",
+    "owner": "框架组",
+    "valid_until": "2027-03-31",
+    "version": "v1.0",
+    "updated_at": "2026-12-03",
+    "source": "自动化链路复盘-20",
+    "symptom": "条件：用 aiAct 让视觉模型规划多步操作 → 现象：单步耗时数秒后触发规划次数上限，一次任务耗尽大量调用额度并失败",
+    "reproduce": "对固定简单操作使用高阶自动规划接口",
+    "root_cause": "模型在多步规划上反复重规划；固定简单操作不需要规划能力",
+    "diagnose": "动作：固定步骤改用低阶单点接口（点击/输入）；仅多分支复杂流程启用规划，并设次数与耗时上限",
+    "fix": "判据：低阶接口稳定通过、失败路径的调用数与耗时有记录即闭环；对照实验必须记录失败路径消耗",
+    "mechanized": "yes",
+    "scene_modules": [
+      "全模块"
+    ]
+  }
+]

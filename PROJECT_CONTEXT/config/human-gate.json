@@ -1,0 +1,78 @@
+{
+  "_说明": "业务知识包人工审核门禁配置。所有需人工判断/审核的环节必须人工介入；required=true 表示该环节未通过人工审核则流程阻断，不得进入下一环节。默认全部强制开启。",
+  "_schema_version": "1.0",
+  "version": "1.0",
+  "updated_at": "2026-12-03",
+  "owner": "齐贯通",
+  "global": {
+    "enforce": true,
+    "fail_closed": true,
+    "_enforce说明": "总开关。false=关闭全部强制（不推荐，仅紧急评估用）；true=按各gate的required执行",
+    "_fail_closed说明": "true=任一环节无审核记录或审核未通过时，默认阻断（ fail-closed ）；false=放行但告警（不推荐）"
+  },
+  "gates": [
+    {
+      "id": "G-EVIDENCE",
+      "name": "证据等级判定",
+      "stage": "需求分析",
+      "required": true,
+      "description": "每条业务规则须由人工标【实测】/【基线（PRD）】/【推断】；PRD 未经 UI 验证不得标【实测】",
+      "block_if_missing": true,
+      "approver_role": "需求分析师",
+      "evidence_field": "evidence_level"
+    },
+    {
+      "id": "G-SEMANTIC",
+      "name": "语义归类裁决",
+      "stage": "需求分析",
+      "required": true,
+      "description": "人工裁决状态迁移守卫/副作用真伪、业务标记 vs 状态枚举（不得新增状态）",
+      "block_if_missing": true,
+      "approver_role": "需求分析师",
+      "evidence_field": "semantic_review"
+    },
+    {
+      "id": "G-FIELD-VERBATIM",
+      "name": "字段口径原样校验",
+      "stage": "用例设计",
+      "required": true,
+      "description": "高亮字段名/枚举值/计算公式/Toast 文案必须原样保留，Agent 的规范化改写一律回退",
+      "block_if_missing": true,
+      "approver_role": "用例设计师",
+      "evidence_field": "verbatim_check"
+    },
+    {
+      "id": "G-CROSS-MODULE",
+      "name": "跨模块缺口转Q",
+      "stage": "用例设计",
+      "required": true,
+      "description": "跨模块联动目标行为未描述的必须转 Q-xxx，禁止 Agent 编造；低置信度项逐条复核",
+      "block_if_missing": true,
+      "approver_role": "用例设计师",
+      "evidence_field": "gap_to_q"
+    },
+    {
+      "id": "G-DECIDED",
+      "name": "已拍板决策优先裁决",
+      "stage": "用例设计",
+      "required": true,
+      "description": "已拍板 B-x 标记原样保留，与普通描述冲突时以已拍板为准，由人工裁决",
+      "block_if_missing": true,
+      "approver_role": "用例设计师",
+      "evidence_field": "decision_conflict"
+    },
+    {
+      "id": "G-OWNER",
+      "name": "责任人与有效期确认",
+      "stage": "流程收尾",
+      "required": true,
+      "description": "每张卡片/每个章节须有唯一 owner、version、valid_until；与既有知识冲突须人工裁决",
+      "block_if_missing": true,
+      "approver_role": "测试交付总监",
+      "evidence_field": "owner_confirmed"
+    }
+  ],
+  "_变更记录": [
+    { "version": "1.0", "date": "2026-12-03", "change": "初版，6个门禁全部默认强制开启（fail-closed）" }
+  ]
+}

@@ -1,0 +1,11 @@
+{
+  "plan_version": "1.0",
+  "project": "demo",
+  "commit": "abc123",
+  "cases": [
+    {"case_id": "TC-001", "title": "登录成功", "type": "UI",
+     "command": "pytest tests/test_login.py::test_ok", "priority": "P1"},
+    {"case_id": "TC-002", "title": "登录失败", "type": "API",
+     "command": "pytest tests/test_login.py::test_fail", "priority": "P1"}
+  ]
+}

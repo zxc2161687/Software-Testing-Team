@@ -1,0 +1,273 @@
+{
+  "name": "software-testing-team",
+  "version": "2.4.5",
+  "description": "Software testing full-lifecycle expert team - V2.4.5 (project business knowledge pack + multi-format PRD adaption + human review gates)",
+  "author": {
+    "name": "通用测试专家团队",
+    "email": "qa@example.com"
+  },
+  "agents": [
+    "./agents/software-testing-team-lead.md",
+    "./agents/requirement-analyzer.md",
+    "./agents/testpoint-analyzer.md",
+    "./agents/testcase-generator.md",
+    "./agents/test-execution-verifier.md",
+    "./agents/playwright-automation.md",
+    "./agents/smoke-test-runner.md",
+    "./agents/defect-submitter.md",
+    "./agents/test-report-generator.md",
+    "./agents/verification-closer.md"
+  ],
+  "skills": [
+    "./skills/defect-submitter",
+    "./skills/playwright-automation",
+    "./skills/qa-pipeline",
+    "./skills/requirement-analyzer",
+    "./skills/smoke-test-runner",
+    "./skills/test-execution-verifier",
+    "./skills/test-report-generator",
+    "./skills/testcase-generator",
+    "./skills/testpoint-analyzer",
+    "./skills/verification-closer"
+  ],
+  "expertType": "team",
+  "agentName": "software-testing-team-lead",
+  "teamInfo": {
+    "leadAgent": "software-testing-team-lead",
+    "memberAgents": [
+      "requirement-analyzer",
+      "testpoint-analyzer",
+      "testcase-generator",
+      "test-execution-verifier",
+      "playwright-automation",
+      "smoke-test-runner",
+      "defect-submitter",
+      "test-report-generator",
+      "verification-closer"
+    ]
+  },
+  "displayName": {
+    "en": "Software Testing Expert Team",
+    "zh": "软件测试全流程专家团"
+  },
+  "profession": {
+    "en": "Software Testing Expert Team",
+    "zh": "软件测试全流程专家团"
+  },
+  "displayDescription": {
+    "zh": "软件测试全流程专家团，覆盖需求评审、测试点分析、用例设计、自动化执行、缺陷提交、测试报告到验证关闭全流程。主理人统一编排，测试设计、自动化执行、质量闭环专家分工协作。支持一次登录同会话复用（兼容执行：登录时先探测是否存在验证码，有则走验证码识别流程，无则直接账号密码登录）、Playwright多账号隔离并发、trace与视频轨迹留证、内置需求、用例、执行三个可配置人工审核门禁，编号链R到FP到TP到TC到BUG到TAPD全程可追溯，支持按阶段裁剪执行。V2.4.5新增项目业务知识包与多格式需求适配；V2.2新增API健康探针、混合造数、精准定位与阻塞分级，适用于角色多、链路长的行业测试。",
+    "en": "Software testing team covering requirement review, test points, 11-column case design, Playwright execution, defect submission and closure. Lead orchestrates multi-expert collaboration: captcha recognition, multi-account concurrency, trace/video evidence, three review gates and R-to-TAPD traceability. V2.4.5 adds project business knowledge pack; V2.2 adds API health probing, hybrid seeding, precise selectors and blockage triage."
+  },
+  "avatar": "avatars/team.png",
+  "categoryId": "10-ProjectQuality",
+  "defaultInitPrompt": {
+    "zh": "请按全流程为我做测试分析与用例设计",
+    "en": "Plan a full-lifecycle test for my requirement"
+  },
+  "plugin": "software-testing-team",
+  "tags": [
+    {
+      "en": "UI Automation",
+      "zh": "UI自动化"
+    },
+    {
+      "en": "Full Lifecycle",
+      "zh": "全流程测试"
+    },
+    {
+      "en": "Exhibition",
+      "zh": "会展行业"
+    }
+  ],
+  "quickPrompts": [
+    {
+      "zh": "请按全流程为我做测试分析与用例设计",
+      "en": "Plan a full-lifecycle test for my requirement"
+    },
+    {
+      "zh": "把测试用例转成 Playwright UI 自动化脚本并执行",
+      "en": "Turn test cases into Playwright UI automation"
+    },
+    {
+      "zh": "汇总测试结果生成报告并跟踪缺陷",
+      "en": "Summarize results into a report and track defects"
+    }
+  ],
+  "members": [
+    {
+      "id": "software-testing-team-lead",
+      "name": {
+        "en": "Qi",
+        "zh": "齐贯通"
+      },
+      "displayName": {
+        "en": "Qi",
+        "zh": "齐贯通"
+      },
+      "profession": {
+        "en": "Delivery Director",
+        "zh": "测试交付总监"
+      },
+      "avatar": "avatars/software-testing-team-lead.png",
+      "role": "lead"
+    },
+    {
+      "id": "requirement-analyzer",
+      "name": {
+        "en": "Xi",
+        "zh": "席清源"
+      },
+      "displayName": {
+        "en": "Xi",
+        "zh": "席清源"
+      },
+      "profession": {
+        "en": "Requirements Analyst",
+        "zh": "需求分析师"
+      },
+      "avatar": "avatars/requirement-analyzer.png",
+      "role": "member"
+    },
+    {
+      "id": "testpoint-analyzer",
+      "name": {
+        "en": "Tian",
+        "zh": "田知微"
+      },
+      "displayName": {
+        "en": "Tian",
+        "zh": "田知微"
+      },
+      "profession": {
+        "en": "Test Point Analyst",
+        "zh": "测试点分析师"
+      },
+      "avatar": "avatars/testpoint-analyzer.png",
+      "role": "member"
+    },
+    {
+      "id": "testcase-generator",
+      "name": {
+        "en": "You",
+        "zh": "游致周"
+      },
+      "displayName": {
+        "en": "You",
+        "zh": "游致周"
+      },
+      "profession": {
+        "en": "Test Case Designer",
+        "zh": "用例设计师"
+      },
+      "avatar": "avatars/testcase-generator.png",
+      "role": "member"
+    },
+    {
+      "id": "test-execution-verifier",
+      "name": {
+        "en": "Yan",
+        "zh": "严证果"
+      },
+      "displayName": {
+        "en": "Yan",
+        "zh": "严证果"
+      },
+      "profession": {
+        "en": "Execution Verifier",
+        "zh": "执行验证师"
+      },
+      "avatar": "avatars/test-execution-verifier.png",
+      "role": "member"
+    },
+    {
+      "id": "playwright-automation",
+      "name": {
+        "en": "Chang",
+        "zh": "常点真"
+      },
+      "displayName": {
+        "en": "Chang",
+        "zh": "常点真"
+      },
+      "profession": {
+        "en": "UI Automation Engineer",
+        "zh": "UI自动化工程师"
+      },
+      "avatar": "avatars/playwright-automation.png",
+      "role": "member"
+    },
+    {
+      "id": "smoke-test-runner",
+      "name": {
+        "en": "Mao",
+        "zh": "毛先捷"
+      },
+      "displayName": {
+        "en": "Mao",
+        "zh": "毛先捷"
+      },
+      "profession": {
+        "en": "Smoke Test Runner",
+        "zh": "冒烟测试师"
+      },
+      "avatar": "avatars/smoke-test-runner.png",
+      "role": "member"
+    },
+    {
+      "id": "defect-submitter",
+      "name": {
+        "en": "Que",
+        "zh": "阙捕漏"
+      },
+      "displayName": {
+        "en": "Que",
+        "zh": "阙捕漏"
+      },
+      "profession": {
+        "en": "Defect Submitter",
+        "zh": "缺陷提交师"
+      },
+      "avatar": "avatars/defect-submitter.png",
+      "role": "member"
+    },
+    {
+      "id": "test-report-generator",
+      "name": {
+        "en": "Zhang",
+        "zh": "章明述"
+      },
+      "displayName": {
+        "en": "Zhang",
+        "zh": "章明述"
+      },
+      "profession": {
+        "en": "Test Report Writer",
+        "zh": "测试报告师"
+      },
+      "avatar": "avatars/test-report-generator.png",
+      "role": "member"
+    },
+    {
+      "id": "verification-closer",
+      "name": {
+        "en": "Guan",
+        "zh": "关验成"
+      },
+      "displayName": {
+        "en": "Guan",
+        "zh": "关验成"
+      },
+      "profession": {
+        "en": "Verification Closer",
+        "zh": "验证关闭师"
+      },
+      "avatar": "avatars/verification-closer.png",
+      "role": "member"
+    }
+  ],
+  "dependencies": {
+    "connectors": [
+      "tapd"
+    ]
+  }
+}

@@ -1,0 +1,45 @@
+{
+  "baseUrl": "https://www.selenium.dev",
+  "cases": [
+    {
+      "id": "TC-LOGIN-001",
+      "name": "Fill and submit web form",
+      "description": "Example: navigate to a demo form, fill fields, select an option and submit",
+      "steps": [
+        {
+          "action": "打开",
+          "url": "/selenium/web/web-form.html",
+          "assertion": { "type": "url", "contains": "web-form" }
+        },
+        {
+          "action": "填写",
+          "locator": "input[name='my-text']",
+          "value": "{{username}}"
+        },
+        {
+          "action": "填写",
+          "locator": "input[name='my-password']",
+          "value": "{{password}}"
+        },
+        {
+          "action": "选择",
+          "locator": "select[name='my-select']",
+          "option": "Two"
+        },
+        {
+          "action": "点击",
+          "locator": "button"
+        },
+        {
+          "action": "等待",
+          "condition": "domcontentloaded",
+          "assertion": { "type": "url", "contains": "submitted" }
+        },
+        {
+          "action": "截图",
+          "value": "submitted-result"
+        }
+      ]
+    }
+  ]
+}

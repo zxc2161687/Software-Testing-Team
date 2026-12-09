@@ -1,0 +1,104 @@
+{
+  "name": "多浏览器兼容性烟雾测试",
+  "slug": "multi-browser-smoke",
+  "description": "验证核心页面跳转与表单填写操作在 Chrome、Firefox、Safari 上的表现是否一致",
+  "alwaysScreenshot": true,
+  "matrix": {
+    "browsers": ["chromium", "firefox", "webkit"]
+  },
+  "steps": [
+    {
+      "label": "步骤 1：打开测试页面",
+      "type": "goto",
+      "url": "https://www.selenium.dev/selenium/web/web-form.html",
+      "waitUntil": "domcontentloaded",
+      "assertions": [
+        { "type": "url", "contains": "web-form" },
+        { "type": "visible", "selector": "form" },
+        { "type": "title", "contains": "Web form" }
+      ]
+    },
+    {
+      "label": "步骤 2：截图初始状态",
+      "type": "screenshot",
+      "name": "01-页面加载",
+      "fullPage": true
+    },
+    {
+      "label": "步骤 3：填写用户名",
+      "type": "fill",
+      "selector": "input[name='my-text']",
+      "value": "multi_browser_test",
+      "assertions": [
+        { "type": "value", "selector": "input[name='my-text']", "contains": "multi_browser_test" }
+      ]
+    },
+    {
+      "label": "步骤 4：填写密码",
+      "type": "fill",
+      "selector": "input[name='my-password']",
+      "value": "CrossBrowser2026",
+      "assertions": [
+        { "type": "value", "selector": "input[name='my-password']", "contains": "CrossBrowser2026" }
+      ]
+    },
+    {
+      "label": "步骤 5：选择下拉选项",
+      "type": "select",
+      "selector": "select[name='my-select']",
+      "option": "Two",
+      "assertions": [
+        { "type": "count", "selector": "option", "atLeast": 3 }
+      ]
+    },
+    {
+      "label": "步骤 6：悬停复选框",
+      "type": "hover",
+      "selector": "input[type='checkbox']"
+    },
+    {
+      "label": "步骤 7：点击复选框",
+      "type": "click",
+      "selector": "input[type='checkbox']"
+    },
+    {
+      "label": "步骤 8：按下 Tab 键切换焦点",
+      "type": "press",
+      "selector": "input[name='my-text']",
+      "key": "Tab"
+    },
+    {
+      "label": "步骤 9：截图提交前状态",
+      "type": "screenshot",
+      "name": "08-提交前"
+    },
+    {
+      "label": "步骤 10：点击提交按钮",
+      "type": "click",
+      "selector": "button",
+      "assertions": [
+        { "type": "url", "contains": "submitted" },
+        { "type": "text", "contains": "Received" }
+      ]
+    },
+    {
+      "label": "步骤 11：截图最终状态",
+      "type": "screenshot",
+      "name": "10-提交完成",
+      "fullPage": true
+    },
+    {
+      "label": "步骤 12：提取浏览器信息",
+      "type": "eval",
+      "code": "({ userAgent: navigator.userAgent, platform: navigator.platform, url: location.href, readyState: document.readyState })",
+      "saveAs": "browserInfo"
+    },
+    {
+      "label": "步骤 13：导出浏览器信息",
+      "type": "export",
+      "dataName": "browserInfo",
+      "format": "json",
+      "path": "exports/browser-info.json"
+    }
+  ]
+}

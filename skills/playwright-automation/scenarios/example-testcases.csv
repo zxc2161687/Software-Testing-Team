@@ -1,0 +1,8 @@
+﻿用例ID,用例名称,用例描述,步骤序号,操作,定位,值,选项,等待条件,断言类型,断言预期
+TC-LOGIN-001,Fill and submit web form,"Example: navigate to a demo form, fill fields, select an option and submit",1,打开,,https://www.selenium.dev/selenium/web/web-form.html,,,url,web-form
+TC-LOGIN-001,Fill and submit web form,"Example: navigate to a demo form, fill fields, select an option and submit",2,填写,input[name='my-text'],{{username}},,,,
+TC-LOGIN-001,Fill and submit web form,"Example: navigate to a demo form, fill fields, select an option and submit",3,填写,input[name='my-password'],{{password}},,,,
+TC-LOGIN-001,Fill and submit web form,"Example: navigate to a demo form, fill fields, select an option and submit",4,选择,select[name='my-select'],,Two,,,
+TC-LOGIN-001,Fill and submit web form,"Example: navigate to a demo form, fill fields, select an option and submit",5,点击,button,,,,,
+TC-LOGIN-001,Fill and submit web form,"Example: navigate to a demo form, fill fields, select an option and submit",6,等待,,,domcontentloaded,,url,submitted
+TC-LOGIN-001,Fill and submit web form,"Example: navigate to a demo form, fill fields, select an option and submit",7,截图,,submitted-result,,,,

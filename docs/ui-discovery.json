@@ -1,0 +1,67 @@
+{
+  "pages": [
+    {
+      "route": "/workspace/index",
+      "tabs": [
+        "我的任务",
+        "我创建的",
+        "我协作的",
+        "全部"
+      ],
+      "fields": [
+        {
+          "label": "账号",
+          "tab": null,
+          "control": "input",
+          "options": [],
+          "source_selector": "input[placeholder='账号']"
+        },
+        {
+          "label": "关键字",
+          "tab": "我的任务",
+          "control": "input",
+          "options": [],
+          "source_selector": "input[placeholder='名称/ID/业务/负责人']"
+        }
+      ],
+      "buttons": [
+        {
+          "text": "查询",
+          "source_selector": "button:has-text('查询')"
+        },
+        {
+          "text": "新建任务",
+          "source_selector": "button:has-text('新建任务')"
+        }
+      ]
+    },
+    {
+      "route": "/workspace/task-center",
+      "tabs": [
+        "我的任务",
+        "我创建的",
+        "我协作的",
+        "全部"
+      ],
+      "fields": [
+        {
+          "label": "关键字",
+          "tab": "我的任务",
+          "control": "input",
+          "options": [],
+          "source_selector": "input[placeholder='名称/ID/业务/负责人']"
+        }
+      ],
+      "buttons": [
+        {
+          "text": "查询",
+          "source_selector": "button:has-text('查询')"
+        },
+        {
+          "text": "新建任务",
+          "source_selector": "button:has-text('新建任务')"
+        }
+      ]
+    }
+  ]
+}

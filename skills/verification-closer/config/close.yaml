@@ -1,0 +1,21 @@
+# 验证关闭配置（禁止写 token 明文，凭据由宿主注入 MCP）
+
+workspace_id: 0            # 必填：TAPD 项目 ID
+workitem_type_id: 0        # 必填：缺陷类别 ID，用于 get_workflows_status_map
+require_confirmer: true    # 关闭是否需要第二人确认（验证人 != 确认人）
+
+# 状态别名（按项目实际工作流调整，执行前用 get_workflows_status_map 核对）
+status_alias:
+  verify_pass: "验证通过"
+  reopen: "重新打开"
+  closed: "已关闭"
+  pending: "待验证"
+
+# 关闭前置
+precheck:
+  require_regression_evidence: true   # 验证通过必须有回归证据目录
+  forbid_close_on_fail: true          # 回归失败禁止关闭
+
+on_failure:
+  fallback: manual_required
+  max_retry: 1

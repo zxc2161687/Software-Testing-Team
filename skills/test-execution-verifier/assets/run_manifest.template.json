@@ -1,0 +1,9 @@
+{
+  "run_id": "<由 init_run.py 生成>",
+  "profile": "P1",
+  "plan_hash": "<由 init_run.py 计算>",
+  "created_at": "<ISO8601，由 init_run.py 写入>",
+  "total_cases": 0,
+  "sealed_at": null,
+  "tool": "test-execution-verifier/1.0"
+}

@@ -1,0 +1,5 @@
+{
+  "_说明": "兼容文件：仅保留 auto_verify.js 的专有结构配置。base_url / 账号 / 造数前缀 / 超时等环境值唯一来源已迁移到 config/env.json，由 config.js 的 getConfig() 统一注入。本文件不再重复定义环境值。",
+  "_schema_version": "1.0",
+  "scenario_file": "scenarios/auto_verify_workflow.json"
+}

@@ -1,0 +1,14 @@
+{
+  "name": "CDP观察模式-消息中心待处理",
+  "steps": [
+    {"label":"打开工作台","type":"goto","url":"http://example.test:8080/workspace/index","waitUntil":"domcontentloaded"},
+    {"label":"等待页面渲染","type":"wait","ms":2000},
+    {"label":"读取工作台菜单","type":"eval","code":"document.body.innerText.slice(0,300)","saveAs":"workspace-menu"},
+    {"label":"点击消息中心","type":"eval","code":"(function(){var e=[...document.querySelectorAll('*')].find(x=>x.children.length===0&&x.textContent.trim()==='消息中心');e.click();return 'clicked'})()"},
+    {"label":"等待消息中心加载","type":"wait","ms":2000},
+    {"label":"点击待处理标签","type":"eval","code":"(function(){var e=[...document.querySelectorAll('*')].find(x=>x.children.length===0&&x.textContent.trim()==='待处理');e.click();return 'clicked'})()"},
+    {"label":"等待列表加载","type":"wait","ms":1500},
+    {"label":"读取待处理列表","type":"eval","code":"document.body.innerText.slice(-800)","saveAs":"pending-list"},
+    {"label":"最终截图","type":"screenshot","name":"cdp-final"}
+  ]
+}

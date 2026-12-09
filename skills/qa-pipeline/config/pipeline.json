@@ -1,0 +1,109 @@
+{
+  "version": "1.0",
+  "project": "观众预登记",
+  "workspace_id": 12345678,
+  "review_gates": {
+    "after_testpoint": false,
+    "after_testcase": false,
+    "after_execution": false
+  },
+  "quality_metrics": {
+    "enabled": true,
+    "stage": "testcase",
+    "runner": "../testcase-generator/scripts/quality_gate.py",
+    "benchmark_dir": "../testcase-generator/templates/benchmark",
+    "metrics_out": "metrics.json",
+    "note": "V1.9 增量：testcase 阶段必须运行 quality_gate.py，退出码非 0 则 stage 失败；runner 与 benchmark_dir 相对本技能目录（skills/qa-pipeline/），benchmark_dir 指向本包内置模板；项目侧填写真实基准集后应改为项目实际路径；M1-M4 需黄金基准集 BM4 复核记录，未采集时指标标注未采集，不阻塞流水线"
+  },
+  "requirement_limit_coverage_gate": {
+    "enabled": true,
+    "before_stage": "execution",
+    "min_coverage": 1.0,
+    "source": "需求文档全文所有「边界与限制（按类别）」表逐行提取的全 8 类适用基线（评分阈值/文本长度/分页展示/导入导出/数值精度/数量上限/文件限制/有效期；含在线补充与未分类 None 逐条判定后的适用项；排除表头与 :-- 分隔行）",
+    "denominator": "全部适用基线条目，不是仅文本长度条目；部分覆盖不计入分子",
+    "required_case_pattern": [
+      "有效侧",
+      "无效侧被拦截",
+      "文本长度另需 上限-1/上限/上限+1被拦截 三段"
+    ],
+    "tiers": {
+      "P0": "硬限制 + 用户点名四类（搜索框规则/下拉选择规则/多条件组合/日期边界）",
+      "P1": "其余硬限制（文本长度、数量上限等）",
+      "P2": "建议值类",
+      "P3": "业务规则走查",
+      "allow_layered_release": true,
+      "note": "min_coverage=1.0 保持；可按 P0/P1 分层放行，放行层级与剩余缺口须在 run-result.json 留痕并经主理人书面批准"
+    },
+    "on_fail": "stop_and_return_to_testcase",
+    "note": "强制门禁，不受 --gates off 影响；覆盖率<100% 禁止进入执行阶段；提取与判定口径见 testpoint-analyzer/references/boundary-baseline-extraction.md"
+  },
+  "executability_gate": {
+    "enabled": true,
+    "after_stage": "testcase",
+    "before_stage": "data_seeding",
+    "required_declarations": [
+      "data_required",
+      "baseline_ref",
+      "locator_anchor"
+    ],
+    "assertion_types": [
+      "具体值",
+      "状态",
+      "计数",
+      "提示文案",
+      "尺寸数值"
+    ],
+    "locator_anchor_levels": [
+      "真实路由",
+      "Tab/抽屉容器",
+      "字段label原文",
+      "控件类型"
+    ],
+    "on_fail": "stop_and_return_to_testcase",
+    "note": "V1.9 增量建议1/2：强制门禁，不受 --gates off 影响；三声明缺一禁止进入执行；判定口径见 testcase-generator/references/12-executability-gate.md"
+  },
+  "data_seeding": {
+    "enabled": true,
+    "stage": "data_seeding",
+    "before_stage": "execution",
+    "data_pool": "data_pool.json",
+    "seed_order": [
+      "projects",
+      "suppliers",
+      "materials",
+      "contracts",
+      "warehouses"
+    ],
+    "on_fail": "mark_dependent_cases_BLOCKED_NO_DATA",
+    "note": "V1.9 增量建议7：独立造数阶段，按依赖顺序批量造基础数据，不在用例执行中临时造；协议见 playwright-automation/references/ui-seeding-playbooks.md 与 execution-anti-blockage.md"
+  },
+  "stages": {
+    "requirement": true,
+    "testpoint": true,
+    "testcase": true,
+    "data_seeding": true,
+    "execution": true,
+    "submit": true,
+    "report": true,
+    "close": true
+  },
+  "review": {
+    "decision_dir": "reviews",
+    "timeout_seconds": 600,
+    "poll_interval_ms": 500,
+    "on_reject": "stop"
+  },
+  "environment": {
+    "base_url": "http://example.test:8080/",
+    "username": "demo_user"
+  },
+  "_note": "凭据不写入本配置，由运行期环境变量或登录脚本注入；review_gates 三个卡点默认关闭，改成 true 即开启人工审核。requirement_limit_coverage_gate 为 V1.9 新增强制门禁（enabled=true、min_coverage=1.0，本轮升级为全 8 类边界与限制基线覆盖率），分母为全部适用基线条目（不是仅文本长度），进入 execution 前覆盖率必须 100%，可按 P0/P1 分层放行并留痕。quality_metrics 为 V1.9 增量，testcase 阶段运行 quality_gate.py 采集 M1-M5；其阻塞项与 requirement_limit_coverage_gate 相互独立。executability_gate 为 V1.9 新增建议1/2强制门禁（after_testcase：data_required/baseline_ref/locator_anchor 三声明 + 断言类型检查），与 before_execution 门禁相互独立，不受 --gates off 影响。data_seeding 为 V1.9 新增建议7独立造数阶段（execution 前置，产出 data_pool.json），造数失败依赖用例判 BLOCKED_NO_DATA。BLOCKED 三类细分见 test-execution-verifier/references/evidence-schema.md。 contract_gate 为 V2.3 新增建议4强制门禁（before_execution：设计产物↔执行器字段传递校验），与 executability_gate / requirement_limit_coverage_gate 相互独立，不受 --gates off 影响。",
+  "contract_gate": {
+    "enabled": true,
+    "before_stage": "execution",
+    "runner": "../qa-pipeline/scripts/contract_check.py",
+    "scenarios_dir": "scenarios",
+    "on_fail": "stop_and_return_to_testcase",
+    "note": "V2.3 新增强制门禁（不受 --gates off 影响）：转换后逐条校验设计端15列+第16列是否完整传递到scenario。锚点四列/executionMode/结构化断言/双层结构任一缺失即阻塞；full模式不允许推断断言；smoke模式仅页面级冒烟不得伪装完整执行。"
+  }
+}

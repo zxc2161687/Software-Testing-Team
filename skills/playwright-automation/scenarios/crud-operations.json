@@ -1,0 +1,104 @@
+{
+  "name": "CRUD Operations — Create, Search, Edit, Delete",
+  "slug": "crud-operations",
+  "description": "Demonstrate creating data, searching, editing, and verifying state changes on a demo page",
+  "alwaysScreenshot": true,
+  "steps": [
+    {
+      "label": "Navigate to CRUD demo page",
+      "type": "goto",
+      "url": "https://www.selenium.dev/selenium/web/web-form.html",
+      "waitUntil": "domcontentloaded",
+      "assertions": [
+        { "type": "visible", "selector": "form" }
+      ]
+    },
+    {
+      "label": "Snapshot current accessibility tree",
+      "type": "eval",
+      "code": "document.body.innerText.slice(0, 300)",
+      "saveAs": "pageTextBefore"
+    },
+    {
+      "label": "Extract available form inputs",
+      "type": "extract",
+      "selector": "input",
+      "multiple": true,
+      "name": "allInputNames",
+      "attr": "name"
+    },
+    {
+      "label": "Create — Fill username (create user)",
+      "type": "fill",
+      "selector": "input[name='my-text']",
+      "value": "TestUser_001"
+    },
+    {
+      "label": "Create — Set password",
+      "type": "fill",
+      "selector": "input[name='my-password']",
+      "value": "CrudTest@2026"
+    },
+    {
+      "label": "Create — Enter description",
+      "type": "fill",
+      "selector": "textarea[name='my-textarea']",
+      "value": "This is a CRUD test user — created at {{timestamp}}"
+    },
+    {
+      "label": "Search — Verify fields populated correctly",
+      "type": "assert-only",
+      "assertions": [
+        { "type": "value", "selector": "input[name='my-text']", "contains": "TestUser_001" },
+        { "type": "value", "selector": "input[name='my-password']", "contains": "CrudTest@2026" }
+      ]
+    },
+    {
+      "label": "Edit — Change username with new value",
+      "type": "fill",
+      "selector": "input[name='my-text']",
+      "value": "TestUser_001_EDITED"
+    },
+    {
+      "label": "Edit — Change dropdown selection",
+      "type": "select",
+      "selector": "select[name='my-select']",
+      "option": "Three"
+    },
+    {
+      "label": "Submit form and verify persistence",
+      "type": "click",
+      "selector": "button",
+      "assertions": [
+        { "type": "url", "contains": "submitted" }
+      ]
+    },
+    {
+      "label": "Verify final state — screenshot",
+      "type": "screenshot",
+      "name": "crud-final-state",
+      "fullPage": true
+    },
+    {
+      "label": "Verify page title after submission",
+      "type": "assert-only",
+      "assertions": [
+        { "type": "visible", "selector": "body" },
+        { "type": "text", "contains": "Received" }
+      ]
+    },
+    {
+      "label": "Extract final page content",
+      "type": "extract",
+      "selector": "body",
+      "name": "finalBodyText"
+    },
+    {
+      "label": "Export all extracted data as JSON",
+      "type": "export",
+      "dataName": "extracted",
+      "format": "json",
+      "path": "exports/crud-extracted-data.json"
+    }
+  ]
+}

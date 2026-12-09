@@ -1,0 +1,108 @@
+{
+  "name": "Data Export — Scrape Table and Export",
+  "slug": "data-export",
+  "description": "Extract structured data from a table, transform it, and export to CSV + JSON formats",
+  "alwaysScreenshot": true,
+  "steps": [
+    {
+      "label": "Navigate to test page containing links",
+      "type": "goto",
+      "url": "https://www.selenium.dev/selenium/web/web-form.html",
+      "waitUntil": "domcontentloaded",
+      "assertions": [
+        { "type": "visible", "selector": "h1" }
+      ]
+    },
+    {
+      "label": "Extract all form labels (multiple)",
+      "type": "extract",
+      "selector": "label",
+      "multiple": true,
+      "name": "allLabels"
+    },
+    {
+      "label": "Extract all input field names",
+      "type": "extract",
+      "selector": "input",
+      "multiple": true,
+      "name": "inputFields",
+      "attr": "name"
+    },
+    {
+      "label": "Extract current page title",
+      "type": "eval",
+      "code": "document.title",
+      "saveAs": "pageTitle"
+    },
+    {
+      "label": "Fill form with sample data",
+      "type": "fill",
+      "selector": "input[name='my-text']",
+      "value": "数据导出测试"
+    },
+    {
+      "label": "Select dropdown",
+      "type": "select",
+      "selector": "select[name='my-select']",
+      "option": "One"
+    },
+    {
+      "label": "Extract dropdown options for reference",
+      "type": "extract",
+      "selector": "select[name='my-select'] option",
+      "multiple": true,
+      "name": "dropdownOptions"
+    },
+    {
+      "label": "Fill textarea with data to preserve",
+      "type": "fill",
+      "selector": "textarea[name='my-textarea']",
+      "value": "Playwright自动化 - 数据导出流程演示 - {{date}}"
+    },
+    {
+      "label": "Capture page state after data entry",
+      "type": "screenshot",
+      "name": "before-export",
+      "fullPage": true
+    },
+    {
+      "label": "Build structured export data via eval",
+      "type": "eval",
+      "code": "({ form: { username: document.querySelector(\"input[name='my-text']\")?.value, description: document.querySelector(\"textarea[name='my-textarea']\")?.value }, url: location.href, extractedAt: new Date().toISOString() })",
+      "saveAs": "structuredExport"
+    },
+    {
+      "label": "Create structured CSV rows",
+      "type": "eval",
+      "code": "([{ field: 'my-text', type: 'textbox', filled: true, sample: document.querySelector(\"input[name='my-text']\")?.value }, { field: 'my-password', type: 'password', filled: true, sample: '' }, { field: 'my-textarea', type: 'textarea', filled: true, sample: (document.querySelector(\"textarea[name='my-textarea']\")?.value || '').slice(0,30) }, { field: 'my-select', type: 'select', filled: true, sample: document.querySelector(\"select[name='my-select']\")?.value }, { field: 'my-check', type: 'checkbox', filled: false, sample: '' }])",
+      "saveAs": "csvRowsRaw"
+    },
+    {
+      "label": "Export all extracted data as JSON",
+      "type": "export",
+      "dataName": "extracted",
+      "format": "json",
+      "path": "exports/all-extracted.json"
+    },
+    {
+      "label": "Export CSV rows as CSV",
+      "type": "export",
+      "dataName": "csvRowsRaw",
+      "format": "csv",
+      "path": "exports/form-fields.csv"
+    },
+    {
+      "label": "Export structured export data as standalone JSON",
+      "type": "export",
+      "dataName": "structuredExport",
+      "format": "json",
+      "path": "exports/form-submit-snapshot.json"
+    },
+    {
+      "label": "Final screenshot — data exported state",
+      "type": "screenshot",
+      "name": "data-export-complete",
+      "fullPage": true
+    }
+  ]
+}

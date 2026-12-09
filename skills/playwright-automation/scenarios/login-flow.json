@@ -1,0 +1,93 @@
+{
+  "name": "登录流程端到端测试",
+  "slug": "login-flow",
+  "description": "验证用户登录 → 表单填写 → 提交 → 保存会话的完整流程",
+  "alwaysScreenshot": true,
+  "steps": [
+    {
+      "label": "步骤 1：打开表单页面",
+      "type": "goto",
+      "url": "https://www.selenium.dev/selenium/web/web-form.html",
+      "waitUntil": "domcontentloaded",
+      "assertions": [
+        { "type": "url", "contains": "web-form" },
+        { "type": "title", "contains": "Web form" }
+      ]
+    },
+    {
+      "label": "步骤 2：表单初始状态截图",
+      "type": "screenshot",
+      "name": "登录表单初始状态",
+      "fullPage": true
+    },
+    {
+      "label": "步骤 3：填写用户名",
+      "type": "fill",
+      "selector": "input[name='my-text']",
+      "value": "{{username}}",
+      "assertions": [
+        { "type": "value", "selector": "input[name='my-text']", "contains": "{{username}}" }
+      ]
+    },
+    {
+      "label": "步骤 4：填写密码",
+      "type": "fill",
+      "selector": "input[name='my-password']",
+      "value": "{{password}}",
+      "assertions": [
+        { "type": "value", "selector": "input[name='my-password']", "contains": "{{password}}" }
+      ]
+    },
+    {
+      "label": "步骤 5：填写个人简介",
+      "type": "fill",
+      "selector": "textarea[name='my-textarea']",
+      "value": "自动化测试用户 — Playwright Workflow Runner"
+    },
+    {
+      "label": "步骤 6：选择下拉选项",
+      "type": "select",
+      "selector": "select[name='my-select']",
+      "option": "Two"
+    },
+    {
+      "label": "步骤 7：勾选复选框",
+      "type": "click",
+      "selector": "input[type='checkbox']",
+      "assertions": [
+        { "type": "visible", "selector": "input[type='checkbox']" }
+      ]
+    },
+    {
+      "label": "步骤 8：提交前截图",
+      "type": "screenshot",
+      "name": "提交前状态"
+    },
+    {
+      "label": "步骤 9：点击提交按钮",
+      "type": "click",
+      "selector": "button",
+      "assertions": []
+    },
+    {
+      "label": "步骤 10：等待结果页面加载",
+      "type": "wait",
+      "condition": "domcontentloaded",
+      "assertions": [
+        { "type": "url", "contains": "submitted" }
+      ]
+    },
+    {
+      "label": "步骤 11：截图保存提交结果",
+      "type": "screenshot",
+      "name": "提交成功",
+      "fullPage": true
+    },
+    {
+      "label": "步骤 12：保存会话供后续复用",
+      "type": "session",
+      "action": "save",
+      "path": "session-login-flow.json"
+    }
+  ]
+}

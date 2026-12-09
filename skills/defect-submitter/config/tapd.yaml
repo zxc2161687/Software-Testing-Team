@@ -1,0 +1,32 @@
+# TAPD 缺陷提交配置
+# 凭据：TAPD MCP 工具由宿主注入，本文件只存非敏感的项目配置，禁止写 token 明文
+
+workspace_id: 0                 # 必填：TAPD 项目 ID，使用前由用户确认或从项目上下文获取
+auto_submit: true               # true 调用 create_bug；false 只生成缺陷草稿
+similarity_threshold: 0.85      # 查重阈值：同模块标题相似度 >= 此值判重复
+tester: ""                      # 测试人员（te），留空取 get_current_user
+confirmer: ""                   # 验证人员（confirmer），留空取 get_current_user
+
+# 优先级映射：本地 -> TAPD priority_label
+priority_map:
+  P0: urgent
+  P1: high
+  P2: medium
+  P3: low
+
+# 严重程度映射：本地 -> TAPD severity
+severity_map:
+  P0: fatal
+  P1: serious
+  P2: normal
+  P3: prompt
+
+# 提单前必填校验
+precheck:
+  require_fields: [title, 复现步骤, 实际结果, 预期结果, 关联R/FP/TP, 证据路径]
+  require_evidence: true        # 无证据需用户确认后才提单
+
+# 失败策略
+on_failure:
+  max_retry: 1
+  fallback: manual_required     # 保留失败原文 + 生成完整草稿，转人工

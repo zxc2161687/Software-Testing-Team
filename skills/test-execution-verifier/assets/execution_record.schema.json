@@ -1,0 +1,15 @@
+{
+  "type": "object",
+  "required": ["case_id","run_id","status","command","exit_code","duration_s",
+               "start_time","end_time","prev_hash","record_hash"],
+  "properties": {
+    "status": {"enum": ["passed","failed","blocked","skipped"],
+               "note": "V1.9 建议15：blocked 须在 reason 前缀写 BLOCKED_NO_DATA / BLOCKED_LOCATOR / BLOCKED_BASELINE 三类之一"},
+    "blocked_subtype": {"enum": ["BLOCKED_NO_DATA","BLOCKED_LOCATOR","BLOCKED_BASELINE","N/A"],
+               "note": "V1.9 建议15：仅 blocked 时必填子类；非 blocked 填 N/A"},
+    "evidence_source_selector": {"type": ["string","null"],
+               "note": "V1.9 建议13：实测值的 DOM 来源选择器，禁止跨容器旁证"},
+    "evidence_hashes": {"type": "object"},
+    "reason": {"type": ["string","null"]}
+  }
+}
