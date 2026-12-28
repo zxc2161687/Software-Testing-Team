@@ -2,6 +2,12 @@
 
 面向 AI Agent 的测试全流程专家团配置包，覆盖**需求分析 → 测试点 → 用例设计 → UI 自动化执行 → 缺陷提交 → 报告 → 验证关闭**完整流水线，并内置多项强制质量门禁。可作为 WorkBuddy 专家包安装，也可直接作为 Git 仓库推送到 CNB。
 
+## 下载安装（不想 clone 的话）
+
+- 直接下载 V2.4.5 压缩包：[software-testing-team-v2.4.5.zip](https://github.com/zxc2161687/Software-Testing-Team/releases/download/v2.4.5/software-testing-team-v2.4.5.zip)
+- 全部版本：[Releases](https://github.com/zxc2161687/Software-Testing-Team/releases/latest)
+
+解压后得到 `Software-Testing-Team-V2.4.5/` 目录，将其放入 WorkBuddy 专家目录（见下方「安装」）即可使用。
 
 ## 能力介绍
 
